@@ -42,6 +42,10 @@ Two related rules for `check-build-errors.py`:
 * Patterns match as case-insensitive substrings; use a compiled `re.Pattern` when a substring is too blunt to separate a real diagnostic from log noise. Build logs carry a lot of OS chatter that reads like an error.
 * A test failure that no pattern explains suppresses the retry entirely. A failing assertion produces the same failure on every rerun, so recovering from one only multiplies the cost of a build that was always going to be red.
 
+# Pushing from a job
+
+Coding agents push straight to `main` while a dependency update job runs, so a plain `git push` at the end of the job was rejected as non-fast-forward. `xcode-update-package` and `xcode-update-app` commit and push through `shared-scripts/commit-and-push.sh`, which rebases onto the remote branch and retries a rejected push (never force-pushing). If the rebase conflicts, the branch already changed the same lockfiles: the run is skipped with a warning and the next scheduled run updates on top. Any new action that pushes a commit should use the script too; `shared-scripts/tests/test-commit-and-push.sh` covers it.
+
 # Debug
 
 Print GitHub context variables:
