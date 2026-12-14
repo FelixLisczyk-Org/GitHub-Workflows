@@ -54,6 +54,7 @@ runs:
           workspace=$(find . -name '*.xcworkspace' -maxdepth 1 | head -n 1)
           ${{ github.action_path }}/../shared-scripts/queued.sh xcodebuild -workspace "$workspace" -scheme '${{ inputs.scheme }}' -destination "$IOS_SIMULATOR_DESTINATION" test \
           -resultBundlePath log/TestResults.xcresult \
+          -test-timeouts-enabled YES -default-test-execution-time-allowance 300 \
           ${{ inputs.retry_failed_tests && '-retry-tests-on-failure' || '' }} | xcbeautify
         else
           ${{ github.action_path }}/../shared-scripts/queued.sh swift test
@@ -82,6 +83,7 @@ runs:
           workspace=$(find . -name '*.xcworkspace' -maxdepth 1 | head -n 1)
           ${{ github.action_path }}/../shared-scripts/queued.sh xcodebuild -workspace "$workspace" -scheme '${{ inputs.scheme }}' -destination "$IOS_SIMULATOR_DESTINATION" test \
           -resultBundlePath log/TestResults.xcresult \
+          -test-timeouts-enabled YES -default-test-execution-time-allowance 300 \
           ${{ inputs.retry_failed_tests && '-retry-tests-on-failure' || '' }} | xcbeautify
         else
           ${{ github.action_path }}/../shared-scripts/queued.sh swift test
@@ -118,6 +120,7 @@ runs:
           workspace=$(find . -name '*.xcworkspace' -maxdepth 1 | head -n 1)
           ${{ github.action_path }}/../shared-scripts/queued.sh xcodebuild -workspace "$workspace" -scheme '${{ inputs.scheme }}' -destination "$IOS_SIMULATOR_DESTINATION" test \
           -resultBundlePath log/TestResults.xcresult \
+          -test-timeouts-enabled YES -default-test-execution-time-allowance 300 \
           ${{ inputs.retry_failed_tests && '-retry-tests-on-failure' || '' }} | xcbeautify
         else
           ${{ github.action_path }}/../shared-scripts/queued.sh swift test
@@ -149,6 +152,7 @@ runs:
           workspace=$(find . -name '*.xcworkspace' -maxdepth 1 | head -n 1)
           ${{ github.action_path }}/../shared-scripts/queued.sh xcodebuild -workspace "$workspace" -scheme '${{ inputs.scheme }}' -sdk macosx test -allowProvisioningUpdates \
           -resultBundlePath log/TestResults.xcresult \
+          -test-timeouts-enabled YES -default-test-execution-time-allowance 300 \
           ${{ inputs.retry_failed_tests && '-retry-tests-on-failure' || '' }} | xcbeautify
         else
           ${{ github.action_path }}/../shared-scripts/queued.sh swift test
@@ -177,6 +181,7 @@ runs:
           workspace=$(find . -name '*.xcworkspace' -maxdepth 1 | head -n 1)
           ${{ github.action_path }}/../shared-scripts/queued.sh xcodebuild -workspace "$workspace" -scheme '${{ inputs.scheme }}' -sdk macosx test -allowProvisioningUpdates \
           -resultBundlePath log/TestResults.xcresult \
+          -test-timeouts-enabled YES -default-test-execution-time-allowance 300 \
           ${{ inputs.retry_failed_tests && '-retry-tests-on-failure' || '' }} | xcbeautify
         else
           ${{ github.action_path }}/../shared-scripts/queued.sh swift test
@@ -213,6 +218,7 @@ runs:
           workspace=$(find . -name '*.xcworkspace' -maxdepth 1 | head -n 1)
           ${{ github.action_path }}/../shared-scripts/queued.sh xcodebuild -workspace "$workspace" -scheme '${{ inputs.scheme }}' -sdk macosx test -allowProvisioningUpdates \
           -resultBundlePath log/TestResults.xcresult \
+          -test-timeouts-enabled YES -default-test-execution-time-allowance 300 \
           ${{ inputs.retry_failed_tests && '-retry-tests-on-failure' || '' }} | xcbeautify
         else
           ${{ github.action_path }}/../shared-scripts/queued.sh swift test

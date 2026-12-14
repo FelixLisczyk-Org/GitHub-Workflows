@@ -29,6 +29,10 @@ run: ${{ github.action_path }}/../shared-scripts/queued.sh bundle exec fastlane 
 
 `shared-scripts/tests/test-queued-wiring.sh` fails when a build command in any of the six build actions runs outside the wrapper, and `shared-scripts/tests/test-queued.sh` covers the wrapper itself.
 
+# Test timeouts
+
+`xcode-test-package` runs every `xcodebuild … test` with `-test-timeouts-enabled YES -default-test-execution-time-allowance 300`. A test that hangs then fails after five minutes with a spindump in the result bundle, instead of blocking the queue until its 90-minute limit kills the step with exit code 71 and no result bundle. That once cost a whole PasteboardKit dependency update with no trace of which call hung. A test that legitimately needs longer sets its own `executionTimeAllowance`. `swift test` has no equivalent flag.
+
 # Build log scoping
 
 Every platform step in a job shares one `log` directory, and nothing clears it between steps — `prepare-xcode-build` only wipes it once per job. Fastlane's `scan` writes `log/<Product>-<Scheme>.log` and `log/<Scheme>.xcresult` per invocation, so by the time a later step fails, the directory also holds the logs of the earlier steps that passed.
