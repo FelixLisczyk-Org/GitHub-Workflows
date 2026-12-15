@@ -72,7 +72,7 @@ inputs:
     default: "openrouter/anthropic/claude-opus-5.5"
   fallback_model:
     description: "Model to switch to when the primary model's account is out of credits (e.g. Anthropic BYOK credits used up on OpenRouter). Uses the same provider and API key. Set to an empty string to disable"
-    default: "openrouter/deepseek/deepseek-v4.1-flash-1017:floor"
+    default: "openrouter/deepseek/deepseek-v4.1-flash-1214:floor"
 
 runs:
   using: "composite"
